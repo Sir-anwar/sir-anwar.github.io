@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Business Clicker</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 50px;
+        background-color: #00c3ff;
+      }
+
+      #money {
+        font-size: 2em;
+        margin: 20px 0;
+      }
+
+      button {
+        padding: 10px 20px;
+        font-size: 1.2em;
+        margin: 10px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Business Clicker Game</h1>
+    <div id="money">Money: $0</div>
+    <button id="clickBtn">Make Money 💰</button>
+    <button id="upgradeBtn">Upgrade (Cost: $50)</button>
+
+    <script>
+      let money = 0;
+      let moneyPerClick = 1;
+      let upgradeCost = 50;
+
+      const moneyDisplay = document.getElementById("money");
+      const clickBtn = document.getElementById("clickBtn");
+      const upgradeBtn = document.getElementById("upgradeBtn");
+
+      // Update money display
+      function updateMoney() {
+        moneyDisplay.innerText = "Money: $" + money;
+      }
+
+      // Click to earn money
+      clickBtn.addEventListener("click", () => {
+        money += moneyPerClick;
+        updateMoney();
+      });
+
+      // Upgrade to earn more per click
+      upgradeBtn.addEventListener("click", () => {
+        if (money >= upgradeCost) {
+          money -= upgradeCost;
+          moneyPerClick += 1;
+          upgradeCost = Math.floor(upgradeCost * 1.5); // next upgrade costs more
+          upgradeBtn.innerText = `Upgrade (Cost: $${upgradeCost})`;
+          updateMoney();
+        } else {
+          alert("Not enough money!");
+        }
+      });
+
+      updateMoney();
+    </script>
+  </body>
+</html>
